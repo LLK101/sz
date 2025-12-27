@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒厂福利领取</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Helvetica Neue", Arial, sans-serif; 
+            background: #fff; 
+            min-height: 100vh;
+            /* 给固定按钮留出底部空间，避免页面底部内容被遮挡 */
+            padding-bottom: 120px; 
+        }
+        /* 海报容器：相对定位承载海报和滚动信息，可上下滑动 */
+        .poster-container { 
+            position: relative; 
+            width: 100%;
+            /* 避免按钮遮挡海报底部，增加少量下边距 */
+            margin-bottom: 20px; 
+        }
+        /* 主海报（适配移动端，保持宽高比） */
+        .main-poster { 
+            width: 100%; 
+            display: block; 
+            object-fit: cover;
+            max-width: 100%;
+            height: auto;
+        }
+        /* 左上角客户信息滚动栏（轻微半透明背景，提升可读性） */
+        .customer-roll { 
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+            width: 280px; 
+            height: 120px; 
+            padding: 10px; 
+            overflow: hidden; 
+            z-index: 10; 
+            background: rgba(0, 0, 0, 0.2) !important; 
+            border-radius: 8px;
+        }
+        .roll-list { 
+            height: 200%;
+            animation: roll 16s linear infinite; 
+        }
+        .roll-item { 
+            color: #fff; 
+            font-size: 14px; 
+            line-height: 30px; 
+            text-shadow: 1px 1px 3px #000, 0 0 10px #000; 
+        }
+        /* 微信领取按钮区域：固定定位置顶（底部），始终显示在最上层 */
+        .wechat-btn-wrap { 
+            width: 90%; 
+            margin: 0 auto; 
+            text-align: center; 
+            /* 核心：固定定位，贴在视口底部，滚动不消失 */
+            position: fixed; 
+            bottom: 20px; /* 距离视口底部20px，可调整 */
+            left: 50%; /* 水平居中定位 */
+            transform: translateX(-50%); /* 水平居中偏移 */
+            z-index: 9999; /* 极高层级，确保在所有元素最上层 */
+            background: #fff; /* 添加白色背景，避免滚动时被海报内容穿透 */
+            padding: 15px 0; /* 内边距，提升视觉效果 */
+            border-radius: 12px; /* 圆角，更美观 */
+            box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.1); /* 顶部阴影，增加层次感 */
+        }
+        /* 按钮：柔和闪烁缩放动画 */
+        .add-wechat-btn { 
+            display: block; 
+            width: 100%; 
+            padding: 18px 0; 
+            background: linear-gradient(90deg, #ff8a00, #ff5000); 
+            color: #fff; 
+            text-align: center; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-size: 20px; 
+            font-weight: bold; 
+            box-shadow: 0 4px 12px rgba(255, 80, 0, 0.3); 
+            animation: flashScale 0.3s ease-in-out infinite alternate; 
+        }
+        .countdown-tip { 
+            color: #ff5000; 
+            font-size: 16px; 
+            font-weight: 500; 
+            margin-top: 10px; 
+        }
+        /* 电脑端适配（限制最大宽度） */
+        @media (min-width: 768px) {
+            body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0 120px 0; /* 电脑端同样留出底部按钮空间 */
+            }
+            .poster-container {
+                max-width: 768px; /* 电脑端最大宽度限制为768px，适配平板和电脑 */
+            }
+            .wechat-btn-wrap {
+                max-width: 768px; /* 按钮区域同步限制宽度 */
+            }
+        }
+        /* 动画定义（无缝滚动+柔和闪烁） */
+        @keyframes roll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        @keyframes flashScale {
+            0% { 
+                transform: scale(1); 
+                box-shadow: 0 4px 12px rgba(255, 80, 0, 0.3);
+            }
+            100% { 
+                transform: scale(1.05); 
+                box-shadow: 0 6px 18px rgba(255, 80, 0, 0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 海报+左上角透明滚动信息容器（可上下滑动） -->
+    <div class="poster-container">
+        <!-- 主海报（替换为你的产品海报链接） -->
+        <img src="https://s41.ax1x.com/2025/12/27/pZY3q6f.jpg" alt="酒厂福利海报" class="main-poster" />
+        
+        <!-- 左上角透明底色的客户信息滚动栏（无缝循环） -->
+        <div class="customer-roll">
+            <div class="roll-list">
+                <div class="roll-item">邹**在7分钟前已获得国酱1935一箱</div>
+                <div class="roll-item">卫**在16分钟前已获得国酱1935三箱</div>
+                <div class="roll-item">钱**在6分钟前国酱1935一箱已发货</div>
+                <div class="roll-item">葛**在16分钟前已获得国酱1935两箱</div>
+                <div class="roll-item">邹**在7分钟前已获得国酱1935五箱</div>
+                <div class="roll-item">卫**在16分钟前已获得国酱1935一箱</div>
+                <!-- 复制一份列表，实现无缝滚动 -->
+                <div class="roll-item">邹**在7分钟前已获得国酱1935一箱</div>
+                <div class="roll-item">卫**在16分钟前已获得国酱1935三箱</div>
+                <div class="roll-item">钱**在6分钟前国酱1935一箱已发货</div>
+                <div class="roll-item">葛**在16分钟前已获得国酱1935两箱</div>
+                <div class="roll-item">邹**在7分钟前已获得国酱1935五箱</div>
+                <div class="roll-item">卫**在16分钟前已获得国酱1935一箱</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 微信领取按钮+倒计时（固定置顶，始终显示在最上层） -->
+    <div class="wechat-btn-wrap">
+        <a href="https://work.weixin.qq.com/ca/cawcde482bf27c2a1a" class="add-wechat-btn" target="_blank">→添加酒厂客服领取←</a>
+        <p class="countdown-tip">（将在 <span id="hour">00</span>时<span id="minute">29</span>分<span id="second">44</span>秒后结束）</p>
+    </div>
+
+    <script>
+        // 按钮下方倒计时逻辑（初始00:29:44，实时递减，页面刷新重置）
+        function btnCountdown() {
+            let totalSeconds = 29 * 60 + 44; // 初始总秒数
+            function updateCountdown() {
+                if (totalSeconds <= 0) {
+                    document.getElementById('hour').textContent = '00';
+                    document.getElementById('minute').textContent = '00';
+                    document.getElementById('second').textContent = '00';
+                    return;
+                }
+                const hour = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+                const minute = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+                const second = (totalSeconds % 60).toString().padStart(2, '0');
+                document.getElementById('hour').textContent = hour;
+                document.getElementById('minute').textContent = minute;
+                document.getElementById('second').textContent = second;
+                totalSeconds--;
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+        // 启动倒计时
+        btnCountdown();
+    </script>
+</body>
+</html>
